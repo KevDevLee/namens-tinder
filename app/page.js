@@ -27,7 +27,10 @@ export default function Home() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [authMode, setAuthMode] = useState("login");
+  const [registrationRole, setRegistrationRole] = useState("papa");
   const [authError, setAuthError] = useState("");
+  const [authNotice, setAuthNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const [matchesCount, setMatchesCount] = useState(null);
@@ -65,14 +68,27 @@ export default function Home() {
     event.preventDefault();
     if (submitting) return;
     setAuthError("");
+    setAuthNotice("");
     setSubmitting(true);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      const { data, error } =
+        authMode === "login"
+          ? await supabase.auth.signInWithPassword({ email, password })
+          : await supabase.auth.signUp({
+              email,
+              password,
+              options: { data: { role: registrationRole } },
+            });
       if (error) throw error;
+
+      if (authMode === "signup") {
+        setAuthNotice(
+          data.session
+            ? "Konto erstellt. Du bist jetzt eingeloggt."
+            : "Konto erstellt. Bitte prüfe dein E-Mail-Postfach und bestätige deine Adresse."
+        );
+      }
     } catch (err) {
       setAuthError(err.message ?? "Unbekannter Fehler");
     } finally {
@@ -217,7 +233,7 @@ export default function Home() {
                 color: "#1663a6",
               }}
             >
-              Willkommen zurück!
+              {authMode === "login" ? "Willkommen zurück!" : "Konto erstellen"}
             </motion.h1>
 
             <form
@@ -235,6 +251,8 @@ export default function Home() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="E-Mail"
+                autoComplete="email"
+                aria-label="E-Mail-Adresse"
                 style={inputStyle}
               />
 
@@ -244,11 +262,32 @@ export default function Home() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Passwort"
+                autoComplete={authMode === "login" ? "current-password" : "new-password"}
+                aria-label="Passwort"
                 style={inputStyle}
               />
 
+              {authMode === "signup" && (
+                <label style={{ display: "flex", flexDirection: "column", gap: 6, color: "#4a4a4a", textAlign: "left" }}>
+                  Deine Rolle
+                  <select
+                    value={registrationRole}
+                    onChange={(e) => setRegistrationRole(e.target.value)}
+                    style={{ ...inputStyle, background: "white" }}
+                  >
+                    <option value="papa">Papa</option>
+                    <option value="mama">Mama</option>
+                  </select>
+                </label>
+              )}
+
               {authError && (
                 <p style={{ color: "#d7263d", fontSize: 14 }}>{authError}</p>
+              )}
+              {authNotice && (
+                <p role="status" style={{ color: "#166534", fontSize: 14 }}>
+                  {authNotice}
+                </p>
               )}
 
               <button
@@ -262,9 +301,26 @@ export default function Home() {
                   fontWeight: 700,
                 }}
               >
-                {submitting ? "Bitte warten…" : "Einloggen"}
+                {submitting
+                  ? "Bitte warten…"
+                  : authMode === "login"
+                    ? "Einloggen"
+                    : "Registrieren"}
               </button>
             </form>
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMode(authMode === "login" ? "signup" : "login");
+                setAuthError("");
+                setAuthNotice("");
+              }}
+              style={{ border: 0, background: "none", color: "#1663a6", cursor: "pointer", fontSize: 14, fontWeight: 600 }}
+            >
+              {authMode === "login"
+                ? "Noch kein Konto? Jetzt registrieren"
+                : "Schon ein Konto? Zum Login"}
+            </button>
           </AppCard>
         </motion.div>
       </AppBackground>
