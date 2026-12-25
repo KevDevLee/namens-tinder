@@ -78,7 +78,13 @@ export default function Home() {
           : await supabase.auth.signUp({
               email,
               password,
-              options: { data: { role: registrationRole } },
+              options: {
+                data: { role: registrationRole },
+                emailRedirectTo: `${
+                  (process.env.NEXT_PUBLIC_APP_URL || window.location.origin)
+                    .replace(/\/$/, "")
+                }/`,
+              },
             });
       if (error) throw error;
 
@@ -273,10 +279,19 @@ export default function Home() {
                   <select
                     value={registrationRole}
                     onChange={(e) => setRegistrationRole(e.target.value)}
-                    style={{ ...inputStyle, background: "white" }}
+                    style={{
+                      ...inputStyle,
+                      background: "white",
+                      color: "#1663a6",
+                      colorScheme: "light",
+                    }}
                   >
-                    <option value="papa">Papa</option>
-                    <option value="mama">Mama</option>
+                    <option value="papa" style={{ color: "#1663a6" }}>
+                      Papa
+                    </option>
+                    <option value="mama" style={{ color: "#1663a6" }}>
+                      Mama
+                    </option>
                   </select>
                 </label>
               )}
