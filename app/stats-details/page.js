@@ -7,6 +7,7 @@ import AppCard from "../components/AppCard";
 import BackButton from "../components/BackButton";
 import HomeButton from "../components/HomeButton";
 import { useRoleGuard } from "../hooks/useRoleGuard";
+import { getOwnCoupleId } from "../utils/couple";
 
 export default function StatsDetailsPage() {
   const [activeUser, setActiveUser] = useState("papa"); // Tabs
@@ -53,8 +54,11 @@ export default function StatsDetailsPage() {
         return all;
       }
 
+      const coupleId = await getOwnCoupleId();
+      if (!coupleId) return;
+
       const [{ data: profileRows }, rows] = await Promise.all([
-        supabase.from("profiles").select("id, role"),
+        supabase.from("profiles").select("id, role").eq("couple_id", coupleId),
         fetchAllDecisions(),
       ]);
 

@@ -19,21 +19,27 @@ const SessionContext = createContext({
 export function SupabaseSessionProvider({ children }) {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [profile, setProfile] = useState(null);
 
   useEffect(() => {
     let mounted = true;
 
     supabase.auth.getSession().then(({ data }) => {
       if (!mounted) return;
-      setSession(data.session ?? null);
-      setLoading(false);
+      const nextSession = data.session ?? null;
+      setSession(nextSession);
+      loadProfile(nextSession).finally(() => {
+        if (mounted) setLoading(false);
+      });
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
-      setLoading(false);
+      loadProfile(nextSession).finally(() => {
+        if (mounted) setLoading(false);
+      });
     });
 
     return () => {
@@ -42,15 +48,38 @@ export function SupabaseSessionProvider({ children }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (session) {
+      loadProfile(session);
+    }
+  }, [session]);
+
+  async function loadProfile(sessionValue) {
+    const userId = sessionValue?.user?.id;
+    if (!userId) {
+      setProfile(null);
+      return;
+    }
+
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("role, couple_id")
+      .eq("id", userId)
+      .maybeSingle();
+
+    setProfile(error ? null : data);
+  }
+
   const value = useMemo(
     () => ({
       session,
       user: session?.user ?? null,
-      role: session?.user?.user_metadata?.role ?? null,
+      role: profile?.role ?? session?.user?.user_metadata?.role ?? null,
       loading,
       signOut: () => supabase.auth.signOut(),
+      coupleId: profile?.couple_id ?? null,
     }),
-    [session, loading]
+    [session, profile, loading]
   );
 
   return (

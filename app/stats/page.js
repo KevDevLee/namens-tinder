@@ -9,6 +9,7 @@ import BackButton from "../components/BackButton";
 import HomeButton from "../components/HomeButton";
 import AppButton from "../components/AppButton";
 import { useRoleGuard } from "../hooks/useRoleGuard";
+import { getOwnCoupleId } from "../utils/couple";
 
 export default function StatsPage() {
   const [stats, setStats] = useState(null);
@@ -49,8 +50,14 @@ export default function StatsPage() {
       return all;
     }
 
+    const coupleId = await getOwnCoupleId();
+    if (!coupleId) {
+      setStats({ papa: { like: 0, nope: 0, maybe: 0 }, mama: { like: 0, nope: 0, maybe: 0 } });
+      return;
+    }
+
     const [{ data: profileRows }, data] = await Promise.all([
-      supabase.from("profiles").select("id, role"),
+      supabase.from("profiles").select("id, role").eq("couple_id", coupleId),
       fetchAllDecisions(),
     ]);
 

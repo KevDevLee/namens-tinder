@@ -8,6 +8,10 @@ import { useState, useEffect } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { useSessionContext } from "./providers/SupabaseSessionProvider";
 import { getProfileIdByRole } from "./utils/getProfileIdByRole";
+import {
+  acceptCoupleInvitation,
+  createCoupleInvitation,
+} from "./utils/couple";
 
 const inputStyle = {
   width: "100%",
@@ -23,7 +27,7 @@ export default function Home() {
   const [hydrated, setHydrated] = useState(false);
   const [gender, setGender] = useState("all");
   const [lastName, setLastName] = useState("Lee");
-  const { session, role, loading, signOut } = useSessionContext();
+  const { session, role, coupleId, loading, signOut } = useSessionContext();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,6 +39,10 @@ export default function Home() {
 
   const [matchesCount, setMatchesCount] = useState(null);
   const [maybeCount, setMaybeCount] = useState(null);
+
+  const [invitationCode, setInvitationCode] = useState("");
+  const [invitationLink, setInvitationLink] = useState("");
+  const [coupleMessage, setCoupleMessage] = useState("");
 
   // Hydration-Fix → verhindert SSR-Fehler
   useEffect(() => {
@@ -296,6 +304,16 @@ export default function Home() {
                 </label>
               )}
 
+              {authMode === "signup" && (
+                <input
+                  value={invitationCode}
+                  onChange={(e) => setInvitationCode(e.target.value.toUpperCase())}
+                  placeholder="Einladungscode (optional)"
+                  aria-label="Einladungscode"
+                  style={inputStyle}
+                />
+              )}
+
               {authError && (
                 <p style={{ color: "#d7263d", fontSize: 14 }}>{authError}</p>
               )}
@@ -535,6 +553,68 @@ export default function Home() {
               Logout
             </button>
           </div>
+
+          {/* Partner-Einladung für eingeloggte Elternteile */}
+          {role && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.35 }}
+              style={{
+                marginTop: 32,
+                padding: 16,
+                borderRadius: 12,
+                background: "#f9f9ff",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+              }}
+            >
+              <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>
+                Partner einladen
+              </h2>
+              <p style={{ color: "#4a4a4a", marginBottom: 16 }}>
+                Lade deinen Partner ein, um gemeinsam Namen zu entdecken und zu
+                liken!
+              </p>
+
+              {!coupleId ? (
+                <div style={{ width: "100%", marginBottom: 20 }}>
+                  <button
+                    type="button"
+                    onClick={handleCreateInvitation}
+                    style={{
+                      width: "100%",
+                      border: "none",
+                      borderRadius: 12,
+                      background: "#1663a6",
+                      color: "white",
+                      padding: "12px 16px",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Partner:in einladen
+                  </button>
+                  {invitationLink && (
+                    <div style={{ marginTop: 10, fontSize: 13, color: "#4a4a4a", wordBreak: "break-all" }}>
+                      Einladungscode: <strong>{invitationCode}</strong>
+                      <br />
+                      <a href={invitationLink} style={{ color: "#1663a6" }}>{invitationLink}</a>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <p style={{ marginBottom: 20, color: "#166534", fontWeight: 700 }}>
+                  Partner:in verbunden
+                </p>
+              )}
+
+              {coupleMessage && (
+                <p role="status" style={{ marginBottom: 16, color: "#1663a6", fontSize: 14 }}>
+                  {coupleMessage}
+                </p>
+              )}
+            </motion.div>
+          )}
         </AppCard>
       </motion.div>
     </AppBackground>
