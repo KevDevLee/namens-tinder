@@ -488,7 +488,14 @@ export default function Home() {
               onChange={(e) => setLastName(e.target.value)}
               placeholder="Nachname (optional)"
               aria-label="Nachname"
-              style={{ ...inputStyle, textAlign: "left", marginBottom: 8 }}
+              style={{
+                ...inputStyle,
+                background: "#ffffff",
+                color: "#2f3b45",
+                border: "1px solid #dbe8f5",
+                textAlign: "left",
+                marginBottom: 8,
+              }}
             />
             <button
               type="button"
