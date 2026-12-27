@@ -719,9 +719,24 @@ const swipeHighlight = {
 };
 
 const decisionStyles = {
-  like: { label: "Like", color: "#cee1d3", textColor: "#355844" },
-  maybe: { label: "Maybe", color: "#f4e7ad", textColor: "#725d18" },
-  nope: { label: "Nope", color: "#f3c7c0", textColor: "#6f3029" },
+  like: {
+    label: "Like",
+    color: "#cee1d3",
+    textColor: "#355844",
+    inactiveColor: "#edf5ef",
+  },
+  maybe: {
+    label: "Maybe",
+    color: "#f4e7ad",
+    textColor: "#725d18",
+    inactiveColor: "#faf4dc",
+  },
+  nope: {
+    label: "Nope",
+    color: "#f3c7c0",
+    textColor: "#6f3029",
+    inactiveColor: "#fae8e4",
+  },
 };
 
 function NameDecisionModal({ name, decision, busy, onSelect, onRemove, onClose }) {
@@ -746,7 +761,7 @@ function NameDecisionModal({ name, decision, busy, onSelect, onRemove, onClose }
           maxWidth: 360,
           background: "white",
           borderRadius: 18,
-          border: "1px solid rgba(95,145,112,0.16)",
+          border: "1px solid rgba(95,145,112,0.18)",
           padding: "28px 22px 22px",
           position: "relative",
           textAlign: "center",
@@ -805,12 +820,9 @@ function NameDecisionModal({ name, decision, busy, onSelect, onRemove, onClose }
                   borderRadius: 10,
                   border: active
                     ? `1px solid ${config.color}`
-                    : "1px solid #dbe5ec",
-                  fontWeight: 700,
-                  fontSize: 15,
-                  cursor: busy ? "not-allowed" : "pointer",
-                  background: active ? config.color : "#edf3f8",
-                  color: active ? config.textColor : "#526275",
+                    : `1px solid ${config.inactiveColor}`,
+                  background: active ? config.color : config.inactiveColor,
+                  color: active ? config.textColor : config.textColor,
                   opacity: busy ? 0.6 : 1,
                 }}
               >
@@ -827,8 +839,8 @@ function NameDecisionModal({ name, decision, busy, onSelect, onRemove, onClose }
             width: "100%",
             padding: "10px 14px",
             borderRadius: 10,
-            border: "1px solid #d6dfea",
-            background: decision ? "#f7dfdb" : "#f3f5f9",
+            border: "1px solid #e4d9d6",
+            background: decision ? "#f7dfdb" : "#f6f3ef",
             color: decision ? "#6f3029" : "#9aa7bb",
             fontWeight: 600,
             cursor: !decision || busy ? "not-allowed" : "pointer",
@@ -844,8 +856,8 @@ function NameDecisionModal({ name, decision, busy, onSelect, onRemove, onClose }
             width: "100%",
             padding: "10px 14px",
             borderRadius: 10,
-            border: "1px solid #dbe5ec",
-            background: "#edf3f8",
+            border: "1px solid #e5dfd4",
+            background: "#f7f2e8",
             color: "#526275",
             fontWeight: 700,
             fontSize: 15,
