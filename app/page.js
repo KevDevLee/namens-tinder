@@ -39,6 +39,7 @@ export default function Home() {
   const [submitting, setSubmitting] = useState(false);
 
   const [matchesCount, setMatchesCount] = useState(null);
+  const [maybeCount, setMaybeCount] = useState(null);
   const [invitationCode, setInvitationCode] = useState("");
   const [invitationLink, setInvitationLink] = useState("");
   const [coupleMessage, setCoupleMessage] = useState("");
@@ -184,6 +185,7 @@ export default function Home() {
   useEffect(() => {
     if (!session?.user?.id || !role) {
       setMatchesCount(null);
+      setMaybeCount(null);
       return;
     }
 
@@ -193,6 +195,7 @@ export default function Home() {
         const otherUserId = await getProfileIdByRole(otherRole);
         if (!otherUserId) {
           setMatchesCount(0);
+          setMaybeCount(0);
           return;
         }
 
@@ -268,9 +271,11 @@ export default function Home() {
         });
 
         setMatchesCount(confirmed);
+        setMaybeCount(maybe);
       } catch (err) {
         console.error("loadMatchesCount error:", err);
         setMatchesCount(0);
+        setMaybeCount(0);
       }
     }
 
