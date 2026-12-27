@@ -28,7 +28,7 @@ export default function Home() {
   const [gender, setGender] = useState("all");
   const [lastName, setLastName] = useState("");
   const [showLastName, setShowLastName] = useState(true);
-  const { session, role, coupleId, loading, signOut } = useSessionContext();
+  const { session, role, coupleId, partnerId, loading, signOut } = useSessionContext();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -709,7 +709,7 @@ export default function Home() {
                   cursor: "pointer",
                 }}
               >
-                <div>{coupleId ? "Partner verbunden" : "Partner einladen"}</div>
+                <div>{partnerId ? "Partner verbunden" : "Partner einladen"}</div>
               </button>
             </div>
           </motion.div>
@@ -775,7 +775,7 @@ export default function Home() {
                 liken!
               </p>
 
-              {!coupleId ? (
+              {!partnerId ? (
                 <div style={{ width: "100%", marginBottom: 20 }}>
                   <button
                     type="button"

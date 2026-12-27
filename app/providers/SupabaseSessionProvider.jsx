@@ -20,6 +20,7 @@ export function SupabaseSessionProvider({ children }) {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState(null);
+  const [partnerId, setPartnerId] = useState(null);
 
   useEffect(() => {
     let mounted = true;
@@ -58,6 +59,7 @@ export function SupabaseSessionProvider({ children }) {
     const userId = sessionValue?.user?.id;
     if (!userId) {
       setProfile(null);
+      setPartnerId(null);
       return;
     }
 
@@ -68,6 +70,17 @@ export function SupabaseSessionProvider({ children }) {
       .maybeSingle();
 
     setProfile(error ? null : data);
+
+    if (error || !data?.couple_id) {
+      setPartnerId(null);
+      return;
+    }
+
+    const { data: foundPartnerId, error: partnerError } = await supabase.rpc(
+      "get_couple_partner"
+    );
+
+    setPartnerId(partnerError ? null : foundPartnerId ?? null);
   }
 
   const value = useMemo(
@@ -78,8 +91,9 @@ export function SupabaseSessionProvider({ children }) {
       loading,
       signOut: () => supabase.auth.signOut(),
       coupleId: profile?.couple_id ?? null,
+      partnerId: partnerId ?? null,
     }),
-    [session, profile, loading]
+    [session, profile, partnerId, loading]
   );
 
   return (
