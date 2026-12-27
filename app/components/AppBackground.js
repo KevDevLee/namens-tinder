@@ -1,8 +1,9 @@
 export default function AppBackground({ children, background }) {
   return (
     <main
+      className="app-background"
       style={{
-        height: "100vh",
+        minHeight: "100dvh",
         width: "100%",
         background: background
           ? background
@@ -11,6 +12,7 @@ export default function AppBackground({ children, background }) {
         justifyContent: "center",
         alignItems: "center",
         padding: 20,
+        overflowY: "auto",
       }}
     >
       {children}
