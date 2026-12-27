@@ -695,7 +695,7 @@ export default function Home() {
                   borderRadius: 16,
                   background: "#f5f7fb",
                   color: "#4a5f7a",
-                  fontSize: 15,
+                  fontSize: 16,
                   lineHeight: 1.25,
                   whiteSpace: "normal",
                   overflowWrap: "anywhere",
