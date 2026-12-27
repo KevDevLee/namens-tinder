@@ -585,7 +585,8 @@ export default function Home() {
                 padding: "14px 12px",
                 background: "linear-gradient(135deg, #fff9e8, #fff1c7)",
                 color: "#8a6700",
-                border: "1px solid rgba(138,107,0,0.12)",
+                border: "1px solid rgba(138,107,0,0.16)",
+                boxShadow: "0 3px 10px rgba(65,74,67,0.08)",
               }}
             >
               <div style={{ fontSize: 13, opacity: 0.75 }}>Vielleicht-Matches</div>
@@ -711,13 +712,14 @@ export default function Home() {
                 onClick={() => document.querySelector("[aria-label='Partner-Bereich']")?.scrollIntoView({ behavior: "smooth", block: "center" })}
                 style={{
                   minHeight: 82,
-                  border: "none",
+                  border: "1px solid rgba(138,107,0,0.16)",
                   borderRadius: 16,
                   background: "#fff8e8",
                   color: "#80631c",
                   fontSize: 16,
                   fontWeight: 700,
                   cursor: "pointer",
+                  boxShadow: "0 3px 10px rgba(65,74,67,0.08)",
                 }}
               >
                 <div>{partnerId ? "Partner verbunden" : "Partner einladen"}</div>
