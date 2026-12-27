@@ -569,8 +569,8 @@ export default function Home() {
               style={{
                 borderRadius: 16,
                 padding: "14px 12px",
-                background: "linear-gradient(135deg, #edf8ff, #dbeeff)",
-                color: "#1663a6",
+                background: "linear-gradient(135deg, #edf8f1, #dcecdf)",
+                color: "#355844",
                 border: "1px solid rgba(95,145,112,0.12)",
               }}
             >
@@ -654,8 +654,8 @@ export default function Home() {
                   justifyContent: "center",
                   gap: 3,
                   borderRadius: 16,
-                  background: "#edf7ff",
-                  color: "#1663a6",
+                  background: "#e4efe7",
+                  color: "#355844",
                   fontSize: 16,
                   boxShadow: "none",
                 }}
