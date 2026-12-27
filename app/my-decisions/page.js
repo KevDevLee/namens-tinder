@@ -165,6 +165,7 @@ export default function MyDecisionsPage() {
           {tabs.map((tab) => (
             <TabButton
               key={tab.key}
+              tabKey={tab.key}
               active={activeTab === tab.key}
               label={`${tab.label} (${entries[tab.key]?.length || 0})`}
               onClick={() => setActiveTab(tab.key)}
@@ -252,11 +253,11 @@ function GenderList({ title, items, onRemove }) {
               <button
                 onClick={() => onRemove?.(item.id)}
                 style={{
-                  background: "#ff4d4d",
-                  border: "none",
+                  background: "#f3c7c0",
+                  border: "1px solid rgba(111,48,41,0.12)",
                   padding: "4px 8px",
                   borderRadius: 6,
-                  color: "white",
+                  color: "#6f3029",
                   fontSize: 12,
                   fontWeight: 600,
                   cursor: "pointer",
@@ -272,7 +273,30 @@ function GenderList({ title, items, onRemove }) {
   );
 }
 
-function TabButton({ active, label, onClick }) {
+function TabButton({ active, tabKey, label, onClick }) {
+  const tabColors = {
+    like: {
+      activeBackground: "#cee1d3",
+      activeColor: "#355844",
+      inactiveBackground: "#eef5f0",
+      inactiveColor: "#355844",
+    },
+    maybe: {
+      activeBackground: "#f4e7ad",
+      activeColor: "#725d18",
+      inactiveBackground: "#faf4d7",
+      inactiveColor: "#725d18",
+    },
+    nope: {
+      activeBackground: "#f3c7c0",
+      activeColor: "#6f3029",
+      inactiveBackground: "#fae8e4",
+      inactiveColor: "#6f3029",
+    },
+  };
+
+  const colors = tabColors[tabKey] || tabColors.like;
+
   return (
     <button
       onClick={onClick}
@@ -281,8 +305,8 @@ function TabButton({ active, label, onClick }) {
         padding: "10px 12px",
         border: "none",
         borderRadius: 10,
-        background: active ? "#4a90e2" : "#dbe9ff",
-        color: active ? "white" : "#1663a6",
+        background: active ? colors.activeBackground : colors.inactiveBackground,
+        color: active ? colors.activeColor : colors.inactiveColor,
         fontSize: 16,
         fontWeight: 600,
         cursor: "pointer",
