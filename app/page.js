@@ -672,8 +672,8 @@ export default function Home() {
                   justifyContent: "center",
                   gap: 3,
                   borderRadius: 16,
-                  background: "#fff5fb",
-                  color: "#9a4b7b",
+                  background: "#eee8f5",
+                  color: "#62527a",
                   fontSize: 16,
                   boxShadow: "none",
                 }}
