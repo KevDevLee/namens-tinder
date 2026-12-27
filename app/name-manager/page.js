@@ -251,8 +251,8 @@ export default function NameManagerPage() {
               padding: "6px 10px",
               borderRadius: 8,
               border: "none",
-              background: showOnlyOpen ? "#35b27f" : "#e3efff",
-              color: showOnlyOpen ? "white" : "#1663a6",
+              background: showOnlyOpen ? "#cee1d3" : "#edf3f8",
+              color: showOnlyOpen ? "#355844" : "#526275",
               fontWeight: 600,
               fontSize: 14,
             }}
@@ -283,7 +283,7 @@ export default function NameManagerPage() {
         <div style={{ marginBottom: 14, textAlign: "center" }}>
           <AppButton
             href="/add-name"
-            style={{ background: "#4a90e2", fontSize: 16, padding: "10px 14px" }}
+            style={{ background: "#cee1d3", color: "#355844", fontSize: 16, padding: "10px 14px", boxShadow: "none" }}
           >
             Neuen Namen hinzufügen
           </AppButton>
@@ -316,8 +316,8 @@ export default function NameManagerPage() {
                 borderRadius: 8,
                 border: "none",
                 fontWeight: 600,
-                background: letter === "ALL" ? "#4a90e2" : "#e3efff",
-                color: letter === "ALL" ? "white" : "#1663a6",
+                background: letter === "ALL" ? "#cee1d3" : "#edf3f8",
+                color: letter === "ALL" ? "#355844" : "#526275",
                 fontSize: 15,
               }}
             >
@@ -332,8 +332,8 @@ export default function NameManagerPage() {
                   borderRadius: 8,
                   border: "none",
                   fontWeight: 600,
-                  background: letter === l ? "#4a90e2" : "#e3efff",
-                  color: letter === l ? "white" : "#1663a6",
+                  background: letter === l ? "#cee1d3" : "#edf3f8",
+                  color: letter === l ? "#355844" : "#526275",
                   fontSize: 15,
                 }}
               >
@@ -411,10 +411,10 @@ export default function NameManagerPage() {
 }
 
 const decisionStatusStyles = {
-  like: { label: "Like", bg: "rgba(53,178,127,0.15)", color: "#1e7a57" },
-  maybe: { label: "Maybe", bg: "rgba(245,178,57,0.2)", color: "#b8781d" },
-  nope: { label: "Nope", bg: "rgba(224,93,93,0.2)", color: "#aa3b3b" },
-  open: { label: "Offen", bg: "#e6edf8", color: "#466a99" },
+  like: { label: "Like", bg: "#e2efe6", color: "#355844" },
+  maybe: { label: "Maybe", bg: "#f6edc9", color: "#725d18" },
+  nope: { label: "Nope", bg: "#f7dfdb", color: "#6f3029" },
+  open: { label: "Offen", bg: "#edf3f8", color: "#526275" },
 };
 
 function NameListRow({
@@ -471,8 +471,8 @@ function NameListRow({
         padding: "10px 12px",
         marginBottom: 6,
         borderRadius: 8,
-        border: "1px solid #dce7f7",
-        boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+        border: "1px solid rgba(95,145,112,0.12)",
+        boxShadow: "none",
         cursor: "pointer",
         transition: "background 0.15s ease",
       }}
@@ -486,308 +486,232 @@ function NameListRow({
       whileTap={{ scale: canSwipe ? 0.98 : 1 }}
       onDrag={(event, info) => {
         if (!canSwipe) return;
-        if (info.offset.x > swipeThreshold) {
-          if (pendingRef.current !== "like") {
-            pendingRef.current = "like";
-            setPendingDecision("like");
-          }
-        } else if (info.offset.x < -swipeThreshold) {
-          if (pendingRef.current !== "nope") {
-            pendingRef.current = "nope";
-            setPendingDecision("nope");
-          }
-        } else if (pendingRef.current !== null) {
-          pendingRef.current = null;
+        if (info.offset.x < -swipeThreshold) {
+          setPendingDecision("nope");
+          pendingRef.current = "nope";
+          controls.start({ x: -200, opacity: 0 });
+        } else if (info.offset.x > swipeThreshold) {
+          setPendingDecision("like");
+          pendingRef.current = "like";
+          controls.start({ x: 200, opacity: 0 });
+        } else {
           setPendingDecision(null);
+          controls.start({ x: 0, opacity: 1 });
         }
-      }}
-      onDragStart={() => {
-        if (!canSwipe) return;
-        dragActiveRef.current = true;
       }}
       onDragEnd={(event, info) => {
         if (!canSwipe) return;
-        dragActiveRef.current = false;
-
-        if (info.offset.x > swipeThreshold) {
-          onSwipeDecision("like");
-          pendingRef.current = null;
-          setPendingDecision(null);
-          return;
-        }
-
         if (info.offset.x < -swipeThreshold) {
           onSwipeDecision("nope");
-          pendingRef.current = null;
-          setPendingDecision(null);
-          return;
+        } else if (info.offset.x > swipeThreshold) {
+          onSwipeDecision("like");
+        } else {
+          controls.start({ x: 0, opacity: 1 });
         }
-
-        pendingRef.current = null;
-        setPendingDecision(null);
-
-        controls.start({
-          x: 0,
-          transition: { type: "spring", stiffness: 500, damping: 40 },
-        });
       }}
     >
       <div
         style={{
           display: "flex",
           alignItems: "center",
+          gap: 8,
           flex: 1,
-          gap: 12,
+          minWidth: 0,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <span style={{ fontSize: 16, fontWeight: 600, color: "#1663a6" }}>
-            {nameData.name}
-          </span>
-          <span
+        <div
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: "50%",
+            overflow: "hidden",
+            flexShrink: 0,
+            position: "relative",
+          }}
+        >
+          <motion.div
+            layoutId={`avatar-${nameData.id}`}
             style={{
-              alignSelf: "flex-start",
-              padding: "2px 8px",
-              borderRadius: 999,
-              fontSize: 11,
-              fontWeight: 700,
-              background: statusStyle.bg,
-              color: statusStyle.color,
+              width: "100%",
+              height: "100%",
+              borderRadius: "50%",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              background:
+                nameData.gender === "m"
+                  ? "#edf3f8"
+                  : nameData.gender === "w"
+                  ? "#f1edf5"
+                  : "#edf0ed",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 18,
+              fontWeight: 600,
+              color: "#1663a6",
+              textTransform: "uppercase",
             }}
           >
-            {statusStyle.label}
-          </span>
+            {nameData.name.charAt(0)}
+          </motion.div>
+        </div>
+
+        <div
+          style={{
+            flex: 1,
+            minWidth: 0,
+            display: "flex",
+            flexDirection: "column",
+            gap: 4,
+          }}
+        >
+          <motion.div
+            style={{
+              fontSize: 16,
+              fontWeight: 500,
+              color: "#333",
+              overflow: "hidden",
+              whiteSpace: "nowrap",
+              textOverflow: "ellipsis",
+            }}
+          >
+            {nameData.name}
+          </motion.div>
+
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <motion.div
+              style={{
+                fontSize: 14,
+                fontWeight: 400,
+                color: "#666",
+                overflow: "hidden",
+                whiteSpace: "nowrap",
+                textOverflow: "ellipsis",
+                flex: 1,
+              }}
+            >
+              {/* GENDER INDICATOR */}
+              {nameData.gender === "m" && (
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 8,
+                    height: 8,
+                    borderRadius: "50%",
+                    background: "#4caf50",
+                    marginRight: 4,
+                  }}
+                />
+              )}
+              {nameData.gender === "w" && (
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 8,
+                    height: 8,
+                    borderRadius: "50%",
+                    background: "#f50057",
+                    marginRight: 4,
+                  }}
+                />
+              )}
+              {nameData.gender === "d" && (
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 8,
+                    height: 8,
+                    borderRadius: "50%",
+                    background: "#2196f3",
+                    marginRight: 4,
+                  }}
+                />
+              )}
+              {nameData.gender === "nb" && (
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 8,
+                    height: 8,
+                    borderRadius: "50%",
+                    background: "#9c27b0",
+                    marginRight: 4,
+                  }}
+                />
+              )}
+
+              <span
+                style={{
+                  fontSize: 14,
+                  fontWeight: 500,
+                  color: "#333",
+                }}
+              >
+                {statusStyle.label}
+              </span>
+            </motion.div>
+
+            <motion.div
+              style={{
+                fontSize: 14,
+                fontWeight: 600,
+                color: statusStyle.color,
+                padding: "4px 8px",
+                borderRadius: 12,
+                background: statusStyle.bg,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {/* DECISION CHIP */}
+              {decisionMap[nameData.id] === "like" && "Gefällt mir"}
+              {decisionMap[nameData.id] === "maybe" && "Vielleicht"}
+              {decisionMap[nameData.id] === "nope" && "Gefällt mir nicht"}
+              {decisionMap[nameData.id] === undefined && "Entscheidung offen"}
+            </motion.div>
+          </div>
         </div>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 6,
-          alignItems: "flex-end",
-        }}
-      >
-        <span
+      {/* SWIPE PENDING INDICATOR */}
+      {canSwipe && pendingDecision && (
+        <motion.div
           style={{
-            padding: "4px 8px",
-            borderRadius: 8,
-            fontSize: 12,
-            fontWeight: 700,
-            color: "white",
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            width: 120,
+            height: 120,
+            borderRadius: "50%",
             background:
-              nameData.gender === "m"
-                ? "#4a90e2"
-                : nameData.gender === "w"
-                ? "#ff8dcf"
-                : "#aaa",
+              pendingDecision === "like"
+                ? "rgba(76,175,80,0.2)"
+                : "rgba(244,0,87,0.2)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 32,
+            fontWeight: 800,
+            color:
+              pendingDecision === "like"
+                ? "rgba(76,175,80,0.8)"
+                : "rgba(244,0,87,0.8)",
+            translate: "-50% -50%",
+            zIndex: 10,
           }}
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          exit={{ scale: 0 }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
         >
-          {nameData.gender === "m" ? "J" : nameData.gender === "w" ? "M" : "?"}
-        </span>
-
-        {isOpen && onQuickDecision && (
-          <div
-            style={{
-              display: "flex",
-              gap: 6,
-              alignItems: "center",
-            }}
-          >
-            {quickActions.map((action) => (
-              <button
-                key={action.type}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  e.preventDefault();
-                  onQuickDecision(action.type);
-                }}
-                style={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: 8,
-                  border: "none",
-                  background: action.bg,
-                  color: action.color,
-                  fontWeight: 700,
-                  fontSize: 16,
-                  cursor: "pointer",
-                  boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
-                }}
-                aria-label={action.label}
-              >
-                {action.label}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+          {pendingDecision === "like" ? "👍" : "👎"}
+        </motion.div>
+      )}
     </motion.div>
   );
 }
 
 const swipeHighlight = {
-  like: "rgba(53,178,127,0.18)",
-  nope: "rgba(224,93,93,0.25)",
+  like: "rgba(76,175,80,0.1)",
+  nope: "rgba(244,0,87,0.1)",
 };
-
-const quickActions = [
-  { type: "nope", label: "✕", bg: "#ffe3e3", color: "#bd2d2d" },
-  { type: "maybe", label: "?", bg: "#fff4d6", color: "#b17000" },
-  { type: "like", label: "✓", bg: "#dff8ec", color: "#1e7a57" },
-];
-
-const decisionStyles = {
-  like: {
-    label: "Like",
-    color: "#35b27f",
-  },
-  maybe: {
-    label: "Maybe",
-    color: "#f5b239",
-  },
-  nope: {
-    label: "Nope",
-    color: "#e05d5d",
-  },
-};
-
-function NameDecisionModal({ name, decision, busy, onSelect, onRemove, onClose }) {
-  return (
-    <div
-      onClick={onClose}
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(0,0,0,0.35)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        zIndex: 1000,
-        padding: 16,
-      }}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          width: "100%",
-          maxWidth: 360,
-          background: "white",
-          borderRadius: 18,
-          padding: "28px 22px 22px",
-          position: "relative",
-          textAlign: "center",
-          boxShadow: "0 20px 40px rgba(0,0,0,0.2)",
-        }}
-      >
-        <button
-          onClick={onClose}
-          style={{
-            position: "absolute",
-            top: 12,
-            right: 12,
-            border: "none",
-            background: "transparent",
-            fontSize: 20,
-            cursor: "pointer",
-            color: "#1663a6",
-          }}
-          aria-label="Schließen"
-        >
-          ×
-        </button>
-
-        <p
-          style={{
-            fontSize: 14,
-            textTransform: "uppercase",
-            letterSpacing: 1,
-            color: "#7d8fa6",
-            marginBottom: 6,
-          }}
-        >
-          Entscheidung für
-        </p>
-        <h2
-          style={{
-            fontSize: 30,
-            color: "#1663a6",
-            marginBottom: 22,
-            fontWeight: 800,
-          }}
-        >
-          {name.name}
-        </h2>
-
-        <div
-          style={{
-            display: "flex",
-            gap: 10,
-            marginBottom: 16,
-          }}
-        >
-          {Object.entries(decisionStyles).map(([key, config]) => {
-            const active = decision === key;
-            return (
-              <button
-                key={key}
-                onClick={() => onSelect(key)}
-                disabled={busy}
-                style={{
-                  flex: 1,
-                  padding: "12px 8px",
-                  borderRadius: 10,
-                  border: "none",
-                  fontWeight: 700,
-                  fontSize: 15,
-                  cursor: busy ? "not-allowed" : "pointer",
-                  background: active ? config.color : "#e3efff",
-                  color: active ? "white" : "#1663a6",
-                  opacity: busy ? 0.6 : 1,
-                  transition: "all 0.2s ease",
-                }}
-              >
-                {config.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <button
-          onClick={onRemove}
-          disabled={!decision || busy}
-          style={{
-            width: "100%",
-            padding: "10px 14px",
-            borderRadius: 10,
-            border: "1px solid #d6dfea",
-            background: decision ? "white" : "#f3f5f9",
-            color: decision ? "#b93131" : "#9aa7bb",
-            fontWeight: 600,
-            cursor: !decision || busy ? "not-allowed" : "pointer",
-            marginBottom: 12,
-          }}
-        >
-          Entscheidung verwerfen
-        </button>
-
-        <button
-          onClick={onClose}
-          style={{
-            width: "100%",
-            padding: "10px 14px",
-            borderRadius: 10,
-            border: "none",
-            background: "#1663a6",
-            color: "white",
-            fontWeight: 700,
-            fontSize: 15,
-            cursor: "pointer",
-          }}
-        >
-          Schließen
-        </button>
-      </div>
-    </div>
-  );
-}
