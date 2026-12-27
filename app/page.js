@@ -660,7 +660,7 @@ export default function Home() {
                   boxShadow: "none",
                 }}
               >
-                <span>Matches {matchesCount !== null ? `(${matchesCount})` : ""}</span>
+                <span>Matches {matchesCount !== null ? `(${matchesCount})` : ""} anzeigen</span>
               </AppButton>
 
               <AppButton
