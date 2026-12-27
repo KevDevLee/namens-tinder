@@ -571,6 +571,7 @@ export default function Home() {
                 padding: "14px 12px",
                 background: "linear-gradient(135deg, #edf8ff, #dbeeff)",
                 color: "#1663a6",
+                border: "1px solid rgba(95,145,112,0.12)",
               }}
             >
               <div style={{ fontSize: 13, opacity: 0.75 }}>Gemeinsame Likes</div>
@@ -584,6 +585,7 @@ export default function Home() {
                 padding: "14px 12px",
                 background: "linear-gradient(135deg, #fff9e8, #fff1c7)",
                 color: "#8a6700",
+                border: "1px solid rgba(138,107,0,0.12)",
               }}
             >
               <div style={{ fontSize: 13, opacity: 0.75 }}>Vielleicht-Matches</div>

@@ -14,7 +14,8 @@ export default function AppButton({
     textAlign: "center",
     textDecoration: "none",
     fontWeight: "600",
-    boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
+    border: "1px solid rgba(95, 145, 112, 0.14)",
+    boxShadow: "0 3px 10px rgba(65, 74, 67, 0.10)",
     cursor: "pointer",
     display: "block",
   };
