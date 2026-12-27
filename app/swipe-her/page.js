@@ -640,6 +640,9 @@ function SwipeHerContent() {
                 flex: 1,
                 minWidth: 0,
                 textAlign: "center",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
             >
               Maybe
