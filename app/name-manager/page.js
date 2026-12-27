@@ -198,6 +198,7 @@ export default function NameManagerPage() {
           maxHeight: "90vh",
           overflow: "hidden",
           width: "100%",
+          maxWidth: 560,
           position: "relative",
         }}
       >
@@ -205,7 +206,7 @@ export default function NameManagerPage() {
 
         <h1
           style={{
-            color: "#1663a6",
+            color: "#3f464d",
             fontSize: 28,
             marginBottom: 16,
             marginTop: 6,
@@ -216,185 +217,190 @@ export default function NameManagerPage() {
           Namensmanager
         </h1>
 
-        {/* SEARCH FIELD */}
-        <div style={{ marginBottom: 18, textAlign: "center" }}>
+        {/* SEARCH + ADD */}
+        <div
+          style={{
+            width: "100%",
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr) auto",
+            gap: 8,
+            marginBottom: 10,
+          }}
+        >
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Namen suchen…"
+            aria-label="Namen suchen"
             style={{
               width: "100%",
-              padding: "10px 14px",
+              minWidth: 0,
+              padding: "10px 12px",
               borderRadius: 10,
               border: "1px solid #dbe5ec",
-              fontSize: 16,
+              fontSize: 15,
               outline: "none",
               background: "#ffffff",
               color: "#3f464d",
             }}
           />
+          <AppButton
+            href="/add-name"
+            style={{
+              background: "#cee1d3",
+              color: "#355844",
+              fontSize: 14,
+              padding: "10px 12px",
+              borderRadius: 10,
+              whiteSpace: "nowrap",
+              boxShadow: "none",
+            }}
+          >
+            + Hinzufügen
+          </AppButton>
         </div>
 
-        {/* SORT + OPEN FILTER */}
+        {/* COMPACT FILTERS */}
         <div
           style={{
-            display: "flex",
-            justifyContent: "space-between",
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
             gap: 8,
+            width: "100%",
             marginBottom: 10,
-            flexWrap: "wrap",
           }}
         >
           <button
             onClick={() => setShowOnlyOpen((prev) => !prev)}
             style={{
-              flex: 1,
-              minWidth: 140,
-              padding: "6px 10px",
-              borderRadius: 8,
-              border: "none",
+              padding: "8px 10px",
+              borderRadius: 10,
+              border: "1px solid rgba(95,145,112,0.12)",
               background: showOnlyOpen ? "#cee1d3" : "#edf3f8",
               color: showOnlyOpen ? "#355844" : "#526275",
-              fontWeight: 600,
-              fontSize: 14,
+              fontWeight: 700,
+              fontSize: 13,
+              cursor: "pointer",
             }}
           >
-            {showOnlyOpen ? "Nur offene (an)" : "Nur offene"}
+            {showOnlyOpen ? "Nur offene: An" : "Nur offene"}
           </button>
 
           <button
-            onClick={() =>
-              setSortOrder(sortOrder === "asc" ? "desc" : "asc")
-            }
+            onClick={() => setSortOrder(sortOrder === "asc" ? "desc" : "asc")}
             style={{
-              flex: 1,
-              minWidth: 140,
-              padding: "6px 10px",
-              borderRadius: 8,
-              border: "none",
-              background: "#e3efff",
-              color: "#1663a6",
-              fontWeight: 600,
-              fontSize: 14,
+              padding: "8px 10px",
+              borderRadius: 10,
+              border: "1px solid rgba(95,145,112,0.12)",
+              background: "#edf3f8",
+              color: "#526275",
+              fontWeight: 700,
+              fontSize: 13,
+              cursor: "pointer",
             }}
           >
-            {sortOrder === "asc" ? "↓ A–Z" : "↑ Z–A"}
+            {sortOrder === "asc" ? "A–Z" : "Z–A"}
           </button>
         </div>
 
-        <div style={{ marginBottom: 14, textAlign: "center" }}>
-          <AppButton
-            href="/add-name"
-            style={{ background: "#cee1d3", color: "#355844", fontSize: 16, padding: "10px 14px", boxShadow: "none" }}
-          >
-            Neuen Namen hinzufügen
-          </AppButton>
-        </div>
-
+        {/* HORIZONTAL LETTERS */}
         <div
           style={{
-            display: "flex",
-            gap: 12,
             width: "100%",
-            alignItems: "flex-start",
-            marginBottom: 12,
+            display: "flex",
+            gap: 5,
+            overflowX: "auto",
+            paddingBottom: 8,
+            marginBottom: 4,
           }}
         >
-          <div
+          <button
+            onClick={() => setLetter("ALL")}
             style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 6,
-              maxHeight: "50vh",
-              overflowY: "auto",
-              paddingRight: 4,
-              flex: "0 0 56px",
+              minWidth: 44,
+              height: 34,
+              borderRadius: 9,
+              border: "1px solid rgba(95,145,112,0.12)",
+              fontWeight: 700,
+              background: letter === "ALL" ? "#cee1d3" : "#edf3f8",
+              color: letter === "ALL" ? "#355844" : "#526275",
+              fontSize: 13,
+              cursor: "pointer",
             }}
           >
+            Alle
+          </button>
+          {letters.map((l) => (
             <button
-              onClick={() => setLetter("ALL")}
+              key={l}
+              onClick={() => setLetter(l)}
               style={{
-                padding: "6px 10px",
-                borderRadius: 8,
-                border: "none",
-                fontWeight: 600,
-                background: letter === "ALL" ? "#cee1d3" : "#edf3f8",
-                color: letter === "ALL" ? "#355844" : "#526275",
-                fontSize: 15,
+                minWidth: 34,
+                height: 34,
+                borderRadius: 9,
+                border: "1px solid rgba(95,145,112,0.12)",
+                fontWeight: 700,
+                background: letter === l ? "#cee1d3" : "#ffffff",
+                color: letter === l ? "#355844" : "#526275",
+                fontSize: 13,
+                cursor: "pointer",
               }}
             >
-              Alle
+              {l}
             </button>
-            {letters.map((l) => (
-              <button
-                key={l}
-                onClick={() => setLetter(l)}
-                style={{
-                  padding: "6px 10px",
-                  borderRadius: 8,
-                  border: "none",
-                  fontWeight: 600,
-                  background: letter === l ? "#cee1d3" : "#edf3f8",
-                  color: letter === l ? "#355844" : "#526275",
-                  fontSize: 15,
-                }}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
+          ))}
+        </div>
 
-          {/* NAME LIST (scrollable) */}
-          <div
-            style={{
-              flex: 1,
-              maxHeight: "50vh",
-              overflowY: "auto",
-              paddingRight: 4,
-            }}
-          >
-            {filteredNames.length === 0 ? (
-              <p
-                style={{
-                  color: "#1663a6",
-                  textAlign: "center",
-                  opacity: 0.7,
-                  marginTop: 20,
-                }}
-              >
-                Keine Namen gefunden.
-              </p>
-            ) : (
-              <AnimatePresence presenceAffectsLayout>
-                {filteredNames.map((n) => {
-                  const status = decisionMap[n.id] || "open";
-                  const statusStyle = decisionStatusStyles[status];
-                  const isOpen = status === "open";
-                  const canSwipe = showOnlyOpen && isOpen;
+        {/* NAME LIST */}
+        <div
+          style={{
+            width: "100%",
+            flex: 1,
+            maxHeight: "58vh",
+            overflowY: "auto",
+            paddingRight: 2,
+          }}
+        >
+          {filteredNames.length === 0 ? (
+            <p
+              style={{
+                color: "#526275",
+                textAlign: "center",
+                marginTop: 24,
+              }}
+            >
+              Keine Namen gefunden.
+            </p>
+          ) : (
+            <AnimatePresence presenceAffectsLayout>
+              {filteredNames.map((n) => {
+                const status = decisionMap[n.id] || "open";
+                const statusStyle = decisionStatusStyles[status];
+                const isOpen = status === "open";
+                const canSwipe = showOnlyOpen && isOpen;
 
-                  return (
-                    <NameListRow
-                      key={n.id}
-                      nameData={n}
-                      statusStyle={statusStyle}
-                      isOpen={isOpen}
-                      canSwipe={canSwipe}
-                      swipeThreshold={swipeThreshold}
-                      dragActiveRef={dragActiveRef}
-                      onSelect={() => setSelectedName(n)}
-                      onSwipeDecision={(decision) => handleDecision(decision, n)}
-                      onQuickDecision={
-                        isOpen
-                          ? (decision) => handleDecision(decision, n)
-                          : undefined
-                      }
-                      decisionMap={decisionMap}
-                    />
-                  );
-                })}
-              </AnimatePresence>
-            )}
-          </div>
+                return (
+                  <NameListRow
+                    key={n.id}
+                    nameData={n}
+                    statusStyle={statusStyle}
+                    isOpen={isOpen}
+                    canSwipe={canSwipe}
+                    swipeThreshold={swipeThreshold}
+                    dragActiveRef={dragActiveRef}
+                    onSelect={() => setSelectedName(n)}
+                    onSwipeDecision={(decision) => handleDecision(decision, n)}
+                    onQuickDecision={
+                      isOpen
+                        ? (decision) => handleDecision(decision, n)
+                        : undefined
+                    }
+                    decisionMap={decisionMap}
+                  />
+                );
+              })}
+            </AnimatePresence>
+          )}
         </div>
         
         {selectedName && (
