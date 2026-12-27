@@ -226,9 +226,11 @@ export default function NameManagerPage() {
               width: "100%",
               padding: "10px 14px",
               borderRadius: 10,
-              border: "1px solid #aac7e8",
+              border: "1px solid #dbe5ec",
               fontSize: 16,
               outline: "none",
+              background: "#ffffff",
+              color: "#3f464d",
             }}
           />
         </div>
