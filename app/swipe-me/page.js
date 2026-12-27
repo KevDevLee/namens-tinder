@@ -42,10 +42,14 @@ function SwipeMeContent() {
 
   const [lastName, setLastName] = useState("");   // ✔ FIX
   const [totalCount, setTotalCount] = useState(0);
+  const [showLastName, setShowLastName] = useState(true);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("babyLastName");
     if (stored) setLastName(stored);
+
+    const storedShow = window.localStorage.getItem("showBabyLastName");
+    if (storedShow !== null) setShowLastName(storedShow === "true");
   }, []);                                         // ✔ FIX
 
   const searchParams = useSearchParams();
@@ -548,7 +552,7 @@ function SwipeMeContent() {
             Vielleicht ?
           </motion.div>
           <div style={{ textAlign: "center" }}>
-            <div>{current.name} {lastName}</div>
+            <div>{current.name}{showLastName && lastName ? ` ${lastName}` : ""}</div>
           </div>
         </motion.div>
 

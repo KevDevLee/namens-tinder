@@ -47,10 +47,14 @@ function SwipeHerContent() {
 
   const [lastName, setLastName] = useState("");   // ✔ SSR-safe
   const [totalCount, setTotalCount] = useState(0);
+  const [showLastName, setShowLastName] = useState(true);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("babyLastName");
     if (stored) setLastName(stored);
+
+    const storedShow = window.localStorage.getItem("showBabyLastName");
+    if (storedShow !== null) setShowLastName(storedShow === "true");
   }, []);                                        // ✔ load after mount
 
   const searchParams = useSearchParams();
@@ -592,7 +596,7 @@ function SwipeHerContent() {
           </motion.div>
 
           <div style={{ textAlign: "center" }}>
-            <div>{current.name} {lastName}</div>
+            <div>{current.name}{showLastName && lastName ? ` ${lastName}` : ""}</div>
           </div>
         </motion.div>
 

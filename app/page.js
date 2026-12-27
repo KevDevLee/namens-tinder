@@ -26,7 +26,8 @@ const inputStyle = {
 export default function Home() {
   const [hydrated, setHydrated] = useState(false);
   const [gender, setGender] = useState("all");
-  const [lastName, setLastName] = useState("Lee");
+  const [lastName, setLastName] = useState("");
+  const [showLastName, setShowLastName] = useState(true);
   const { session, role, coupleId, loading, signOut } = useSessionContext();
 
   const [email, setEmail] = useState("");
@@ -58,6 +59,11 @@ export default function Home() {
 
     const storedLastName = localStorage.getItem("babyLastName");
     if (storedLastName) setLastName(storedLastName);
+
+    const storedShowLastName = localStorage.getItem("showBabyLastName");
+    if (storedShowLastName !== null) {
+      setShowLastName(storedShowLastName === "true");
+    }
   }, [hydrated]);
 
   // Save gender
@@ -71,6 +77,12 @@ export default function Home() {
     if (!hydrated) return;
     localStorage.setItem("babyLastName", lastName);
   }, [lastName, hydrated]);
+
+  // Save show last name setting
+  useEffect(() => {
+    if (!hydrated) return;
+    localStorage.setItem("showBabyLastName", String(showLastName));
+  }, [showLastName, hydrated]);
 
   async function handleAuthSubmit(event) {
     event.preventDefault();
@@ -456,9 +468,30 @@ export default function Home() {
               type="text"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
-              placeholder="Nachname des Babys…"
+              placeholder="Nachname (optional)"
+              aria-label="Nachname"
               style={inputStyle}
             />
+            <button
+              type="button"
+              onClick={() => setShowLastName((current) => !current)}
+              aria-pressed={showLastName}
+              style={{
+                width: "100%",
+                marginTop: 10,
+                border: "1px solid #aac7e8",
+                borderRadius: 12,
+                background: showLastName ? "#e4f1ff" : "#f1f1f1",
+                color: "#1663a6",
+                padding: "10px 12px",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {showLastName
+                ? "Nachname in Swipe-Karten anzeigen ✓"
+                : "Nachname in Swipe-Karten ausblenden"}
+            </button>
           </div>
 
           {/* Gender Filter */}
