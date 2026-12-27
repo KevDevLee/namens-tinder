@@ -717,3 +717,144 @@ const swipeHighlight = {
   like: "rgba(76,175,80,0.1)",
   nope: "rgba(244,0,87,0.1)",
 };
+
+const decisionStyles = {
+  like: { label: "Like", color: "#cee1d3", textColor: "#355844" },
+  maybe: { label: "Maybe", color: "#f4e7ad", textColor: "#725d18" },
+  nope: { label: "Nope", color: "#f3c7c0", textColor: "#6f3029" },
+};
+
+function NameDecisionModal({ name, decision, busy, onSelect, onRemove, onClose }) {
+  return (
+    <div
+      onClick={onClose}
+      style={{
+        position: "fixed",
+        inset: 0,
+        background: "rgba(47,59,69,0.28)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        zIndex: 1000,
+        padding: 16,
+      }}
+    >
+      <div
+        onClick={(event) => event.stopPropagation()}
+        style={{
+          width: "100%",
+          maxWidth: 360,
+          background: "white",
+          borderRadius: 18,
+          border: "1px solid rgba(95,145,112,0.16)",
+          padding: "28px 22px 22px",
+          position: "relative",
+          textAlign: "center",
+        }}
+      >
+        <button
+          onClick={onClose}
+          style={{
+            position: "absolute",
+            top: 12,
+            right: 12,
+            border: "none",
+            background: "transparent",
+            fontSize: 20,
+            cursor: "pointer",
+            color: "#526275",
+          }}
+          aria-label="Schließen"
+        >
+          ×
+        </button>
+
+        <p
+          style={{
+            fontSize: 13,
+            textTransform: "uppercase",
+            letterSpacing: 1,
+            color: "#7d8fa6",
+            marginBottom: 6,
+          }}
+        >
+          Entscheidung für
+        </p>
+        <h2
+          style={{
+            fontSize: 30,
+            color: "#3f464d",
+            marginBottom: 22,
+            fontWeight: 800,
+          }}
+        >
+          {name.name}
+        </h2>
+
+        <div style={{ display: "flex", gap: 10, marginBottom: 16 }}>
+          {Object.entries(decisionStyles).map(([key, config]) => {
+            const active = decision === key;
+            return (
+              <button
+                key={key}
+                onClick={() => onSelect(key)}
+                disabled={busy}
+                style={{
+                  flex: 1,
+                  padding: "12px 8px",
+                  borderRadius: 10,
+                  border: active
+                    ? `1px solid ${config.color}`
+                    : "1px solid #dbe5ec",
+                  fontWeight: 700,
+                  fontSize: 15,
+                  cursor: busy ? "not-allowed" : "pointer",
+                  background: active ? config.color : "#edf3f8",
+                  color: active ? config.textColor : "#526275",
+                  opacity: busy ? 0.6 : 1,
+                }}
+              >
+                {config.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          onClick={onRemove}
+          disabled={!decision || busy}
+          style={{
+            width: "100%",
+            padding: "10px 14px",
+            borderRadius: 10,
+            border: "1px solid #d6dfea",
+            background: decision ? "#f7dfdb" : "#f3f5f9",
+            color: decision ? "#6f3029" : "#9aa7bb",
+            fontWeight: 600,
+            cursor: !decision || busy ? "not-allowed" : "pointer",
+            marginBottom: 12,
+          }}
+        >
+          Entscheidung verwerfen
+        </button>
+
+        <button
+          onClick={onClose}
+          style={{
+            width: "100%",
+            padding: "10px 14px",
+            borderRadius: 10,
+            border: "1px solid #dbe5ec",
+            background: "#edf3f8",
+            color: "#526275",
+            fontWeight: 700,
+            fontSize: 15,
+            cursor: "pointer",
+          }}
+        >
+          Schließen
+        </button>
+      </div>
+    </div>
+  );
+}
