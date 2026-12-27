@@ -40,6 +40,7 @@ export default function Home() {
 
   const [matchesCount, setMatchesCount] = useState(null);
   const [maybeCount, setMaybeCount] = useState(null);
+  const [showSettings, setShowSettings] = useState(false);
 
   const [invitationCode, setInvitationCode] = useState("");
   const [invitationLink, setInvitationLink] = useState("");
@@ -309,7 +310,7 @@ export default function Home() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
         >
-          <AppCard style={{ gap: 16 }}>
+          <AppCard style={{ maxWidth: 380, padding: "24px 20px" }}>
             <motion.h1
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -442,172 +443,268 @@ export default function Home() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
       >
-        <AppCard>
-          <motion.h1
-            initial={{ opacity: 0, y: 10 }}
+        <AppCard style={{ maxWidth: 560, padding: "24px 20px" }}>
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.35 }}
             style={{
-              fontSize: 28,
-              fontWeight: "800",
-              color: "#1663a6",
-              marginBottom: 12,
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 16,
+              marginBottom: 18,
             }}
           >
-            Hallo {roleLabel}! 👋
-          </motion.h1>
-
-          <p style={{ color: "#4a4a4a", marginBottom: 12 }}>
-            Genderfilter & Nachname gelten für beide Elternteile auf diesem
-            Gerät.
-          </p>
-
-          {/* Nachname Eingabe */}
-          <div style={{ marginBottom: 20, width: "100%" }}>
-            <input
-              type="text"
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-              placeholder="Nachname (optional)"
-              aria-label="Nachname"
-              style={inputStyle}
-            />
+            <div style={{ textAlign: "left" }}>
+              <p style={{ color: "#7b91a8", fontSize: 14, marginBottom: 4 }}>
+                Euer Namens-Raum
+              </p>
+              <h1 style={{ fontSize: 28, lineHeight: 1.1, color: "#1663a6" }}>
+                Hallo {roleLabel}
+              </h1>
+            </div>
             <button
               type="button"
-              onClick={() => setShowLastName((current) => !current)}
-              aria-pressed={showLastName}
+              onClick={() => setShowSettings((current) => !current)}
+              aria-expanded={showSettings}
+              aria-label="Einstellungen anzeigen"
               style={{
-                width: "100%",
-                marginTop: 10,
-                border: "1px solid #aac7e8",
-                borderRadius: 12,
-                background: showLastName ? "#e4f1ff" : "#f1f1f1",
+                minWidth: 112,
+                height: 44,
+                flexShrink: 0,
+                borderRadius: 14,
+                border: "1px solid #dbe8f5",
+                background: "#f7fbff",
                 color: "#1663a6",
-                padding: "10px 12px",
+                fontSize: 13,
                 fontWeight: 700,
                 cursor: "pointer",
               }}
             >
-              {showLastName
-                ? "Nachname in Swipe-Karten anzeigen ✓"
-                : "Nachname in Swipe-Karten ausblenden"}
+              Einstellungen
             </button>
-          </div>
+          </motion.div>
 
-          {/* Gender Filter */}
           <div
             style={{
-              background: "#ffffffaa",
-              padding: "12px 16px",
-              borderRadius: 12,
-              marginBottom: 24,
-              display: "flex",
+              width: "100%",
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
               gap: 10,
-              justifyContent: "center",
-              alignItems: "center",
-              boxShadow: "0 6px 16px rgba(0,0,0,0.15)",
-              backdropFilter: "blur(6px)",
+              marginBottom: 14,
             }}
           >
-            <button
-              onClick={() => setGender("m")}
-              style={styleButton("#4a90e2", "#dbe9ff", gender === "m")}
+            <div
+              style={{
+                borderRadius: 16,
+                padding: "14px 12px",
+                background: "linear-gradient(135deg, #edf8ff, #dbeeff)",
+                color: "#1663a6",
+              }}
             >
-              👦 Junge
-            </button>
-
-            <button
-              onClick={() => setGender("w")}
-              style={styleButton("#ff97d1", "#ffe4f4", gender === "w")}
+              <div style={{ fontSize: 13, opacity: 0.75 }}>Gemeinsame Likes</div>
+              <div style={{ fontSize: 26, fontWeight: 800 }}>
+                {matchesCount ?? "–"}
+              </div>
+            </div>
+            <div
+              style={{
+                borderRadius: 16,
+                padding: "14px 12px",
+                background: "linear-gradient(135deg, #fff9e8, #fff1c7)",
+                color: "#8a6700",
+              }}
             >
-              👧 Mädchen
-            </button>
-
-            <button
-              onClick={() => setGender("all")}
-              style={styleButton("#7ab6ff", "#e1efff", gender === "all")}
-            >
-              ✨ Alle
-            </button>
+              <div style={{ fontSize: 13, opacity: 0.75 }}>Vielleicht-Matches</div>
+              <div style={{ fontSize: 26, fontWeight: 800 }}>
+                {maybeCount ?? "–"}
+              </div>
+            </div>
           </div>
+
+          {showSettings && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              style={{
+                width: "100%",
+                marginBottom: 14,
+                padding: 14,
+                borderRadius: 16,
+                border: "1px solid #e2edf7",
+                background: "#fbfdff",
+              }}
+            >
+              <label
+                htmlFor="baby-last-name"
+                style={{ display: "block", textAlign: "left", color: "#4a4a4a", fontSize: 13, marginBottom: 6 }}
+              >
+                Nachname
+              </label>
+              <input
+                id="baby-last-name"
+                type="text"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                placeholder="Nachname (optional)"
+                aria-label="Nachname"
+                style={{ ...inputStyle, textAlign: "left", marginBottom: 10 }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowLastName((current) => !current)}
+                aria-pressed={showLastName}
+                style={{
+                  width: "100%",
+                  border: "1px solid #aac7e8",
+                  borderRadius: 12,
+                  background: showLastName ? "#e4f1ff" : "#f1f1f1",
+                  color: "#1663a6",
+                  padding: "10px 12px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  marginBottom: 12,
+                }}
+              >
+                {showLastName
+                  ? "Nachname in Karten anzeigen ✓"
+                  : "Nachname in Karten ausblenden"}
+              </button>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, 1fr)",
+                  gap: 8,
+                }}
+              >
+                <button onClick={() => setGender("m")} style={styleButton("#4a90e2", "#dbe9ff", gender === "m")}>Junge</button>
+                <button onClick={() => setGender("w")} style={styleButton("#ff97d1", "#ffe4f4", gender === "w")}>Mädchen</button>
+                <button onClick={() => setGender("all")} style={styleButton("#7ab6ff", "#e1efff", gender === "all")}>Alle</button>
+              </div>
+            </motion.div>
+          )}
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.35, duration: 0.4 }}
+            transition={{ delay: 0.25, duration: 0.4 }}
             style={{
               display: "flex",
               flexDirection: "column",
               width: "100%",
-              gap: 16,
+              gap: 12,
             }}
           >
             {role === "papa" ? (
-              <AppButton href={`/swipe-me?g=${gender}`}>
+              <AppButton
+                href={`/swipe-me?g=${gender}`}
+                style={{
+                  padding: "18px 20px",
+                  fontSize: 21,
+                  borderRadius: 16,
+                  background: "linear-gradient(135deg, #1663a6, #4a90e2)",
+                  boxShadow: "0 10px 22px rgba(22,99,166,0.24)",
+                }}
+              >
                 Swipe starten
               </AppButton>
             ) : (
               <AppButton
                 href={`/swipe-her?g=${gender}`}
-                style={{ background: "#7ab6ff" }}
+                style={{
+                  padding: "18px 20px",
+                  fontSize: 21,
+                  borderRadius: 16,
+                  background: "linear-gradient(135deg, #a94f86, #d96ba7)",
+                  boxShadow: "0 10px 22px rgba(169,79,134,0.22)",
+                }}
               >
                 Swipe starten
               </AppButton>
             )}
 
-            <AppButton
-              href="/my-decisions"
+            <div
               style={{
-                background: "#7ab6ff",
-                color: "#ffffff",
-                fontSize: 21,
+                width: "100%",
+                display: "grid",
+                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                gap: 10,
               }}
             >
-              Meine Likes
-            </AppButton>
+              <AppButton
+                href="/matches"
+                style={{
+                  minHeight: 82,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  gap: 3,
+                  borderRadius: 16,
+                  background: "#edf7ff",
+                  color: "#1663a6",
+                  fontSize: 16,
+                  boxShadow: "none",
+                }}
+              >
+                <span>Matches {matchesCount !== null ? `(${matchesCount})` : ""}</span>
+              </AppButton>
 
-            <AppButton
-              href="/matches"
-              style={{
-                background: "#cfe7ff",
-                color: "#1663a6",
-                marginTop: 10,
-              }}
-            >
-              Matches
-              {matchesCount !== null ? (
-                <span style={{ fontWeight: 700 }}>{` (${matchesCount})`}</span>
-              ) : (
-                ""
-              )}
-              {maybeCount !== null ? (
-                <span
-                  style={{
-                    marginLeft: 4,
-                    fontSize: 14,
-                    opacity: 0.4,
-                  }}
-                >
-                  {`/${maybeCount}`}
-                </span>
-              ) : (
-                ""
-              )}
-            </AppButton>
+              <AppButton
+                href="/my-decisions"
+                style={{
+                  minHeight: 82,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  gap: 3,
+                  borderRadius: 16,
+                  background: "#fff5fb",
+                  color: "#9a4b7b",
+                  fontSize: 16,
+                  boxShadow: "none",
+                }}
+              >
+                <span>Meine Likes</span>
+              </AppButton>
 
-            <AppButton
-              href="/name-manager"
-              style={{
-                background: "#ffffffaa",
-                color: "#1663a6",
-                fontSize: 16,
-                padding: "10px 14px",
-                marginTop: 6,
-              }}
-            >
-              Namensmanager
-            </AppButton>
+              <AppButton
+                href="/name-manager"
+                style={{
+                  minHeight: 82,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  gap: 3,
+                  borderRadius: 16,
+                  background: "#f5f7fb",
+                  color: "#4a5f7a",
+                  fontSize: 16,
+                  boxShadow: "none",
+                }}
+              >
+                <span>Namensmanager</span>
+              </AppButton>
 
+              <button
+                type="button"
+                onClick={() => document.querySelector("[aria-label='Partner-Bereich']")?.scrollIntoView({ behavior: "smooth", block: "center" })}
+                style={{
+                  minHeight: 82,
+                  border: "none",
+                  borderRadius: 16,
+                  background: "#fff8e8",
+                  color: "#80631c",
+                  fontSize: 16,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                <div>{coupleId ? "Partner verbunden" : "Partner einladen"}</div>
+              </button>
+            </div>
           </motion.div>
           <div
             style={{
@@ -651,6 +748,7 @@ export default function Home() {
           {/* Partner-Einladung für eingeloggte Elternteile */}
           {role && (
             <motion.div
+              aria-label="Partner-Bereich"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15, duration: 0.35 }}
