@@ -316,7 +316,7 @@ export default function Home() {
               style={{
                 fontSize: 32,
                 fontWeight: "800",
-                color: "#1663a6",
+                color: "#3f464d",
               }}
             >
               {authMode === "login" ? "Willkommen zurück!" : "Konto erstellen"}
@@ -459,7 +459,7 @@ export default function Home() {
               <p style={{ color: "#7b91a8", fontSize: 14, marginBottom: 4 }}>
                 Euer Namens-Raum
               </p>
-              <h1 style={{ fontSize: 28, lineHeight: 1.1, color: "#1663a6" }}>
+              <h1 style={{ fontSize: 28, lineHeight: 1.1, color: "#3f464d" }}>
                 Hallo {roleLabel}
               </h1>
             </div>
