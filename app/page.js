@@ -39,9 +39,6 @@ export default function Home() {
   const [submitting, setSubmitting] = useState(false);
 
   const [matchesCount, setMatchesCount] = useState(null);
-  const [maybeCount, setMaybeCount] = useState(null);
-  const [showSettings, setShowSettings] = useState(false);
-
   const [invitationCode, setInvitationCode] = useState("");
   const [invitationLink, setInvitationLink] = useState("");
   const [coupleMessage, setCoupleMessage] = useState("");
@@ -187,7 +184,6 @@ export default function Home() {
   useEffect(() => {
     if (!session?.user?.id || !role) {
       setMatchesCount(null);
-      setMaybeCount(null);
       return;
     }
 
@@ -197,7 +193,6 @@ export default function Home() {
         const otherUserId = await getProfileIdByRole(otherRole);
         if (!otherUserId) {
           setMatchesCount(0);
-          setMaybeCount(0);
           return;
         }
 
@@ -273,11 +268,9 @@ export default function Home() {
         });
 
         setMatchesCount(confirmed);
-        setMaybeCount(maybe);
       } catch (err) {
         console.error("loadMatchesCount error:", err);
         setMatchesCount(0);
-        setMaybeCount(0);
       }
     }
 
@@ -465,27 +458,59 @@ export default function Home() {
                 Hallo {roleLabel}
               </h1>
             </div>
+          </motion.div>
+
+          <div
+            style={{
+              width: "100%",
+              marginBottom: 14,
+              padding: 12,
+              borderRadius: 16,
+              border: "1px solid #e2edf7",
+              background: "#fbfdff",
+            }}
+          >
+            <label
+              htmlFor="baby-last-name"
+              style={{ display: "block", textAlign: "left", color: "#4a4a4a", fontSize: 13, marginBottom: 6 }}
+            >
+              Nachname
+            </label>
+            <input
+              id="baby-last-name"
+              type="text"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              placeholder="Nachname (optional)"
+              aria-label="Nachname"
+              style={{ ...inputStyle, textAlign: "left", marginBottom: 8 }}
+            />
             <button
               type="button"
-              onClick={() => setShowSettings((current) => !current)}
-              aria-expanded={showSettings}
-              aria-label="Einstellungen anzeigen"
+              onClick={() => setShowLastName((current) => !current)}
+              aria-pressed={showLastName}
               style={{
-                minWidth: 112,
-                height: 44,
-                flexShrink: 0,
-                borderRadius: 14,
-                border: "1px solid #dbe8f5",
-                background: "#f7fbff",
+                width: "100%",
+                border: "1px solid #aac7e8",
+                borderRadius: 10,
+                background: showLastName ? "#e4f1ff" : "#f1f1f1",
                 color: "#1663a6",
-                fontSize: 13,
+                padding: "8px 10px",
                 fontWeight: 700,
                 cursor: "pointer",
+                marginBottom: 8,
               }}
             >
-              Einstellungen
+              {showLastName
+                ? "Nachname in Karten anzeigen"
+                : "Nachname in Karten ausblenden"}
             </button>
-          </motion.div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
+              <button onClick={() => setGender("m")} style={styleButton("#4a90e2", "#dbe9ff", gender === "m")}>Junge</button>
+              <button onClick={() => setGender("w")} style={styleButton("#ff97d1", "#ffe4f4", gender === "w")}>Mädchen</button>
+              <button onClick={() => setGender("all")} style={styleButton("#7ab6ff", "#e1efff", gender === "all")}>Alle</button>
+            </div>
+          </div>
 
           <div
             style={{
@@ -523,69 +548,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          {showSettings && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              style={{
-                width: "100%",
-                marginBottom: 14,
-                padding: 14,
-                borderRadius: 16,
-                border: "1px solid #e2edf7",
-                background: "#fbfdff",
-              }}
-            >
-              <label
-                htmlFor="baby-last-name"
-                style={{ display: "block", textAlign: "left", color: "#4a4a4a", fontSize: 13, marginBottom: 6 }}
-              >
-                Nachname
-              </label>
-              <input
-                id="baby-last-name"
-                type="text"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                placeholder="Nachname (optional)"
-                aria-label="Nachname"
-                style={{ ...inputStyle, textAlign: "left", marginBottom: 10 }}
-              />
-              <button
-                type="button"
-                onClick={() => setShowLastName((current) => !current)}
-                aria-pressed={showLastName}
-                style={{
-                  width: "100%",
-                  border: "1px solid #aac7e8",
-                  borderRadius: 12,
-                  background: showLastName ? "#e4f1ff" : "#f1f1f1",
-                  color: "#1663a6",
-                  padding: "10px 12px",
-                  fontWeight: 700,
-                  cursor: "pointer",
-                  marginBottom: 12,
-                }}
-              >
-                {showLastName
-                  ? "Nachname in Karten anzeigen ✓"
-                  : "Nachname in Karten ausblenden"}
-              </button>
-
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(3, 1fr)",
-                  gap: 8,
-                }}
-              >
-                <button onClick={() => setGender("m")} style={styleButton("#4a90e2", "#dbe9ff", gender === "m")}>Junge</button>
-                <button onClick={() => setGender("w")} style={styleButton("#ff97d1", "#ffe4f4", gender === "w")}>Mädchen</button>
-                <button onClick={() => setGender("all")} style={styleButton("#7ab6ff", "#e1efff", gender === "all")}>Alle</button>
-              </div>
-            </motion.div>
-          )}
 
           <motion.div
             initial={{ opacity: 0 }}
