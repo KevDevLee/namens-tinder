@@ -681,7 +681,10 @@ export default function Home() {
                   borderRadius: 16,
                   background: "#f5f7fb",
                   color: "#4a5f7a",
-                  fontSize: 16,
+                  fontSize: 15,
+                  lineHeight: 1.2,
+                  whiteSpace: "nowrap",
+                  padding: "12px 6px",
                   boxShadow: "none",
                 }}
               >
