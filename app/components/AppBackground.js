@@ -7,7 +7,7 @@ export default function AppBackground({ children, background }) {
         width: "100%",
         background: background
           ? background
-          : "linear-gradient(180deg, #3a8de0 0%, #6fbaff 100%)",
+          : "linear-gradient(180deg, #f7f2e8 0%, #eee5d4 100%)",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
