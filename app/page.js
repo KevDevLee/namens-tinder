@@ -574,7 +574,7 @@ export default function Home() {
                 border: "1px solid rgba(95,145,112,0.12)",
               }}
             >
-              <div style={{ fontSize: 13, opacity: 0.75 }}>Gemeinsame Likes</div>
+              <div style={{ fontSize: 13, opacity: 0.75 }}>Matches</div>
               <div style={{ fontSize: 26, fontWeight: 800 }}>
                 {matchesCount ?? "–"}
               </div>
