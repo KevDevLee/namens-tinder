@@ -398,7 +398,7 @@ function SwipeMeContent() {
   const baseCardBackground = "linear-gradient(135deg,#ffffff,#e8f3ff)";
   const likeBackground = "linear-gradient(135deg,#ebfff5,#d6f8e5)";
   const nopeBackground = "linear-gradient(135deg,#fff0f0,#ffd8d8)";
-  const maybeBackground = "linear-gradient(135deg,#fffbe6,#fff0bf)";
+  const maybeBackground = "linear-gradient(135deg,#f4e7ad,#fff0bf)";
   const cardBackground =
     pendingDecision === "like"
       ? likeBackground
@@ -579,7 +579,7 @@ function SwipeMeContent() {
             <AppButton
               onClick={nope}
               style={{
-                background: "#e8aaa2",
+                background: "#f3c7c0",
                 color: "#6f3029",
                 flex: 1,
                 minWidth: 0,
@@ -592,7 +592,7 @@ function SwipeMeContent() {
             <AppButton
               onClick={skip}
               style={{
-                background: "#ead99a",
+                background: "#f4e7ad",
                 color: "#725d18",
                 flex: 1,
                 minWidth: 0,
@@ -606,6 +606,7 @@ function SwipeMeContent() {
               onClick={like}
               style={{
                 background: "#a9cdb6",
+                background: "#cee1d3",
                 color: "#355844",
                 flex: 1,
                 minWidth: 0,
