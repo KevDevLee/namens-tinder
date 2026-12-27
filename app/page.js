@@ -544,14 +544,14 @@ export default function Home() {
           >
             {role === "papa" ? (
               <AppButton href={`/swipe-me?g=${gender}`}>
-                Papa Swipe starten
+                Namen entdecken
               </AppButton>
             ) : (
               <AppButton
                 href={`/swipe-her?g=${gender}`}
                 style={{ background: "#7ab6ff" }}
               >
-                Mama Swipe starten
+                Namen entdecken
               </AppButton>
             )}
 
