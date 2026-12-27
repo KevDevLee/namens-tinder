@@ -604,8 +604,9 @@ export default function Home() {
                   padding: "18px 20px",
                   fontSize: 21,
                   borderRadius: 16,
-                  background: "linear-gradient(135deg, #1663a6, #4a90e2)",
-                  boxShadow: "0 10px 22px rgba(22,99,166,0.24)",
+                  background: "linear-gradient(135deg, #87b89a, #b7d8c3)",
+                  color: "#ffffff",
+                  boxShadow: "0 10px 22px rgba(95,145,112,0.22)",
                 }}
               >
                 Swipe starten
@@ -617,8 +618,9 @@ export default function Home() {
                   padding: "18px 20px",
                   fontSize: 21,
                   borderRadius: 16,
-                  background: "linear-gradient(135deg, #a94f86, #d96ba7)",
-                  boxShadow: "0 10px 22px rgba(169,79,134,0.22)",
+                  background: "linear-gradient(135deg, #87b89a, #b7d8c3)",
+                  color: "#ffffff",
+                  boxShadow: "0 10px 22px rgba(95,145,112,0.22)",
                 }}
               >
                 Swipe starten
