@@ -492,23 +492,55 @@ export default function Home() {
             />
             <button
               type="button"
+              role="switch"
               onClick={() => setShowLastName((current) => !current)}
-              aria-pressed={showLastName}
+              aria-checked={showLastName}
+              aria-label="Nachname in Karten anzeigen"
               style={{
                 width: "100%",
-                border: "1px solid #aac7e8",
+                border: "1px solid #e2edf7",
                 borderRadius: 10,
-                background: showLastName ? "#e4f1ff" : "#f1f1f1",
+                background: "#f8fbff",
                 color: "#1663a6",
                 padding: "8px 10px",
-                fontWeight: 700,
                 cursor: "pointer",
                 marginBottom: 8,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12,
               }}
             >
-              {showLastName
-                ? "Nachname in Karten anzeigen"
-                : "Nachname in Karten ausblenden"}
+              <span style={{ fontSize: 13, fontWeight: 700, textAlign: "left" }}>
+                Nachname in Karten anzeigen
+              </span>
+              <span
+                aria-hidden="true"
+                style={{
+                  width: 44,
+                  height: 24,
+                  borderRadius: 999,
+                  background: showLastName ? "#4a90e2" : "#bcc8d4",
+                  padding: 3,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: showLastName ? "flex-end" : "flex-start",
+                  flexShrink: 0,
+                  transition: "all 0.2s ease",
+                  boxShadow: showLastName ? "0 2px 8px rgba(74,144,226,0.35)" : "none",
+                }}
+              >
+                <span
+                  style={{
+                    width: 18,
+                    height: 18,
+                    borderRadius: "50%",
+                    background: "white",
+                    boxShadow: "0 1px 4px rgba(0,0,0,0.22)",
+                    transition: "all 0.2s ease",
+                  }}
+                />
+              </span>
             </button>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
               <button onClick={() => setGender("m")} style={styleButton("#4a90e2", "#dbe9ff", gender === "m")}>Junge</button>
