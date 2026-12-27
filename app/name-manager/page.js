@@ -386,6 +386,7 @@ export default function NameManagerPage() {
                           ? (decision) => handleDecision(decision, n)
                           : undefined
                       }
+                      decisionMap={decisionMap}
                     />
                   );
                 })}
@@ -427,6 +428,7 @@ function NameListRow({
   onSelect,
   onSwipeDecision,
   onQuickDecision,
+  decisionMap,
 }) {
   const controls = useAnimation();
   const pendingRef = useRef(null);
