@@ -520,7 +520,7 @@ export default function Home() {
                   width: 44,
                   height: 24,
                   borderRadius: 999,
-                  background: showLastName ? "#4a90e2" : "#bcc8d4",
+                  background: showLastName ? "#a9cdb6" : "#bcc8d4",
                   padding: 3,
                   display: "flex",
                   alignItems: "center",
