@@ -8,7 +8,7 @@ export default function AppCard({ children, style = {} }) {
         borderRadius: 20,
         padding: "32px 28px",
         border: "1px solid rgba(95, 145, 112, 0.14)",
-        boxShadow: "0 8px 22px rgba(65, 74, 67, 0.10)",
+        boxShadow: "none",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",

@@ -616,7 +616,7 @@ export default function Home() {
                   borderRadius: 16,
                   background: "linear-gradient(135deg, #79ad8b, #9fc8ad)",
                   color: "#234a35",
-                  boxShadow: "0 12px 24px rgba(95,145,112,0.34)",
+                  boxShadow: "none",
                 }}
               >
                 Swipe starten
@@ -630,7 +630,7 @@ export default function Home() {
                   borderRadius: 16,
                   background: "linear-gradient(135deg, #79ad8b, #9fc8ad)",
                   color: "#234a35",
-                  boxShadow: "0 12px 24px rgba(95,145,112,0.34)",
+                  boxShadow: "none",
                 }}
               >
                 Swipe starten
@@ -719,7 +719,7 @@ export default function Home() {
                   fontSize: 16,
                   fontWeight: 700,
                   cursor: "pointer",
-                  boxShadow: "0 3px 10px rgba(65,74,67,0.08)",
+                  boxShadow: "none",
                 }}
               >
                 <div>{partnerId ? "Partner verbunden" : "Partner einladen"}</div>
@@ -777,7 +777,7 @@ export default function Home() {
                 padding: 16,
                 borderRadius: 12,
                 background: "#f9f9ff",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                boxShadow: "none",
               }}
             >
               <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>
