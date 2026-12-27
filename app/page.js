@@ -110,6 +110,67 @@ export default function Home() {
     }
   }
 
+  async function handleCreateInvitation() {
+    try {
+      setCoupleMessage("");
+      const invitation = await createCoupleInvitation();
+      const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || window.location.origin)
+        .replace(/\/$/, "");
+      const link = `${baseUrl}/?invite=${encodeURIComponent(invitation.code)}&role=${encodeURIComponent(invitation.role)}`;
+
+      setInvitationCode(invitation.code);
+      setInvitationLink(link);
+
+      if (navigator.share) {
+        await navigator.share({
+          title: "Einladung zur Namens-App",
+          text: "Registriere dich und vernetze dich mit mir für gemeinsame Namens-Matches.",
+          url: link,
+        });
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(link);
+        setCoupleMessage("Einladungslink wurde in die Zwischenablage kopiert.");
+      }
+    } catch (err) {
+      setCoupleMessage(err.message || "Einladung konnte nicht erstellt werden.");
+    }
+  }
+
+  useEffect(() => {
+    if (!hydrated) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const codeFromUrl = params.get("invite")?.trim().toUpperCase();
+    const invitedRole = params.get("role")?.toLowerCase();
+    const storedCode = localStorage.getItem("pendingCoupleInvitation")?.trim().toUpperCase();
+    const code = codeFromUrl || storedCode;
+
+    if (code) {
+      setInvitationCode(code);
+      setAuthMode("signup");
+      localStorage.setItem("pendingCoupleInvitation", code);
+      if (invitedRole === "papa") setRegistrationRole("mama");
+      if (invitedRole === "mama") setRegistrationRole("papa");
+    }
+  }, [hydrated]);
+
+  useEffect(() => {
+    if (!session?.user?.id) return;
+
+    const code = invitationCode || localStorage.getItem("pendingCoupleInvitation")?.trim();
+    if (!code) return;
+
+    acceptCoupleInvitation(code)
+      .then(() => {
+        localStorage.removeItem("pendingCoupleInvitation");
+        setCoupleMessage("Partner erfolgreich verbunden!");
+        setInvitationCode("");
+      })
+      .catch((err) => {
+        setCoupleMessage(err.message || "Einladung konnte nicht angenommen werden.");
+      });
+  }, [session?.user?.id, invitationCode]);
+
   useEffect(() => {
     if (!session?.user?.id || !role) {
       setMatchesCount(null);
