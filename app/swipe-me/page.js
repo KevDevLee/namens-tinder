@@ -524,9 +524,9 @@ function SwipeMeContent() {
               padding: "8px 14px",
               fontSize: 22,
               borderRadius: 12,
-              background: "rgba(255,59,48,0.25)",
-              border: "2px solid #ff3b30",
-              color: "#ff3b30",
+              background: "rgba(232,170,162,0.35)",
+              border: "2px solid #e8aaa2",
+              color: "#6f3029",
               transform: "rotate(-8deg)",
               pointerEvents: "none",
             }}
@@ -540,12 +540,13 @@ function SwipeMeContent() {
               bottom: 24,
               left: "50%",
               transform: "translateX(-50%)",
+              textAlign: "center",
               padding: "6px 16px",
               fontSize: 20,
               borderRadius: 12,
-              background: "rgba(255,214,10,0.25)",
-              border: "2px solid #ffd60a",
-              color: "#b88600",
+              background: "rgba(234,217,154,0.45)",
+              border: "2px solid #ead99a",
+              color: "#725d18",
               pointerEvents: "none",
             }}
           >
@@ -577,21 +578,39 @@ function SwipeMeContent() {
           >
             <AppButton
               onClick={nope}
-              style={{ background: "#ff4d4d", flex: 1, minWidth: 0 }}
+              style={{
+                background: "#e8aaa2",
+                color: "#6f3029",
+                flex: 1,
+                minWidth: 0,
+                textAlign: "center",
+              }}
             >
               Nope
             </AppButton>
 
             <AppButton
               onClick={skip}
-              style={{ background: "#b0b0b0", flex: 1, minWidth: 0 }}
+              style={{
+                background: "#ead99a",
+                color: "#725d18",
+                flex: 1,
+                minWidth: 0,
+                textAlign: "center",
+              }}
             >
               Maybe
             </AppButton>
 
             <AppButton
               onClick={like}
-              style={{ background: "#4cd964", flex: 1, minWidth: 0 }}
+              style={{
+                background: "#a9cdb6",
+                color: "#355844",
+                flex: 1,
+                minWidth: 0,
+                textAlign: "center",
+              }}
             >
               Like
             </AppButton>
