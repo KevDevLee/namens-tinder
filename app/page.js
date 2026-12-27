@@ -773,51 +773,60 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15, duration: 0.35 }}
               style={{
-                marginTop: 32,
-                padding: 16,
+                marginTop: 16,
+                padding: 0,
                 borderRadius: 12,
-                background: "#f9f9ff",
-                boxShadow: "none",
+                background: "transparent",
               }}
             >
-              <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>
-                Partner einladen
-              </h2>
-              <p style={{ color: "#4a4a4a", marginBottom: 16 }}>
-                Lade deinen Partner ein, um gemeinsam Namen zu entdecken und zu
-                liken!
-              </p>
-
-              {!partnerId ? (
-                <div style={{ width: "100%", marginBottom: 20 }}>
-                  <button
-                    type="button"
-                    onClick={handleCreateInvitation}
-                    style={{
-                      width: "100%",
-                      border: "none",
-                      borderRadius: 12,
-                      background: "#1663a6",
-                      color: "white",
-                      padding: "12px 16px",
-                      fontWeight: 700,
-                      cursor: "pointer",
-                    }}
-                  >
-                    Partner:in einladen
-                  </button>
-                  {invitationLink && (
-                    <div style={{ marginTop: 10, fontSize: 13, color: "#4a4a4a", wordBreak: "break-all" }}>
-                      Einladungscode: <strong>{invitationCode}</strong>
-                      <br />
-                      <a href={invitationLink} style={{ color: "#1663a6" }}>{invitationLink}</a>
-                    </div>
-                  )}
+              {partnerId ? (
+                <div
+                  style={{
+                    width: "100%",
+                    padding: "12px 14px",
+                    borderRadius: 12,
+                    border: "1px solid rgba(95,145,112,0.18)",
+                    background: "#edf5ef",
+                    color: "#355844",
+                    fontWeight: 700,
+                  }}
+                >
+                  Partner:in verbunden
                 </div>
               ) : (
-                <p style={{ marginBottom: 20, color: "#166534", fontWeight: 700 }}>
-                  Partner:in verbunden
-                </p>
+                <>
+                  <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>
+                    Partner einladen
+                  </h2>
+                  <p style={{ color: "#4a4a4a", marginBottom: 16 }}>
+                    Lade deinen Partner ein, um gemeinsam Namen zu entdecken und zu liken!
+                  </p>
+                  <div style={{ width: "100%", marginBottom: 20 }}>
+                    <button
+                      type="button"
+                      onClick={handleCreateInvitation}
+                      style={{
+                        width: "100%",
+                        border: "none",
+                        borderRadius: 12,
+                        background: "#1663a6",
+                        color: "white",
+                        padding: "12px 16px",
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      Partner:in einladen
+                    </button>
+                    {invitationLink && (
+                      <div style={{ marginTop: 10, fontSize: 13, color: "#4a4a4a", wordBreak: "break-all" }}>
+                        Einladungscode: <strong>{invitationCode}</strong>
+                        <br />
+                        <a href={invitationLink} style={{ color: "#1663a6" }}>{invitationLink}</a>
+                      </div>
+                    )}
+                  </div>
+                </>
               )}
 
               {coupleMessage && (
