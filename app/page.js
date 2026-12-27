@@ -673,22 +673,27 @@ export default function Home() {
               <AppButton
                 href="/name-manager"
                 style={{
+                  width: "100%",
+                  minWidth: 0,
                   minHeight: 82,
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "center",
+                  alignItems: "center",
                   gap: 3,
                   borderRadius: 16,
                   background: "#f5f7fb",
                   color: "#4a5f7a",
-                  fontSize: 15,
-                  lineHeight: 1.2,
-                  whiteSpace: "nowrap",
-                  padding: "12px 6px",
+                  fontSize: 13,
+                  lineHeight: 1.25,
+                  whiteSpace: "normal",
+                  overflowWrap: "anywhere",
+                  textAlign: "center",
+                  padding: "12px 8px",
                   boxShadow: "none",
                 }}
               >
-                <span>Namensmanager</span>
+                <span>Namen<br />verwalten</span>
               </AppButton>
 
               <button
